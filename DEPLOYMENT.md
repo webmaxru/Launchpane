@@ -94,22 +94,40 @@ are in [`appstore/README.md`](appstore/README.md).
 
 ## Product website
 
-Both this repository's GitHub Pages site and the canonical portfolio route are
+The landing page at <https://launchpane.salnikov.no/> is this repository's GitHub
+Pages site, and the portfolio route (below) carries a copy. Both are
 built from `docs/` (see [DEVELOPMENT.md](DEVELOPMENT.md#product-website) for
 local builds).
 
 **Publish product pages** builds website changes on pull requests without
 deploying them. Changes merged into `main` build and deploy the repository's
-[Pages site](https://salnikov.no/Launchpane/) automatically;
+[Pages site](https://launchpane.salnikov.no/) automatically;
 the workflow can also be run manually. GitHub Pages must be enabled with
 **GitHub Actions** as its source in repository settings. The workflow uses
 the `github-pages` environment and deploys only after the build succeeds.
 
-The canonical [`/projects/launchpane/`](https://salnikov.no/projects/launchpane/)
-route is published separately by
+The portfolio copy at [`/projects/launchpane/`](https://salnikov.no/projects/launchpane/)
+is published separately by
 [Deploy portfolio to GitHub Pages](https://github.com/webmaxru/webmaxru.github.io/actions/workflows/pages.yml).
 That workflow checks out Launchpane's default branch, builds this site, and copies
 it into the portfolio's `dist/projects/launchpane/`. After merging website changes
-here, rerun the portfolio workflow on `master` to update the canonical URL too.
+here, rerun the portfolio workflow on `master` to refresh the copy too. Its pages
+declare the custom domain as canonical, so search engines still prefer that address.
 The portfolio workflow runs on its own pushes or manual dispatch, not automatically
 on Launchpane commits.
+
+### Custom domain
+
+`launchpane.salnikov.no` is configured outside the repository, so deployments
+never change it:
+
+- **GitHub Pages:** the domain is the Pages custom domain of this repository
+  (`gh api -X PUT repos/webmaxru/Launchpane/pages -f cname=launchpane.salnikov.no`),
+  with **Enforce HTTPS** on. The workflow publishes the site, so no `CNAME` file is
+  needed. Claim the domain here before creating the DNS record, so nobody else can
+  claim it first.
+- **Cloudflare DNS (`salnikov.no` zone):** `CNAME launchpane` → `webmaxru.github.io`,
+  **DNS only** (not proxied), so GitHub can issue and renew the certificate.
+
+The earlier Pages addresses, `https://salnikov.no/Launchpane/` and
+`https://webmaxru.github.io/Launchpane/`, redirect to the custom domain.

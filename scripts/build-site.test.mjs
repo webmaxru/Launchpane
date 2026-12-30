@@ -97,3 +97,30 @@ test("leads with the Mac App Store badge and an edition explanation right under 
   assert.match(readmeHelp, /^(?:\s|<br>|<\/p>|<p align="center">)*<sub>Not sure which version to choose\? <a href="#choose-your-edition">/)
   assert.match(readme, /^## Choose your edition$/m)
 })
+
+test("publishes one canonical origin across pages, sitemap, robots, README, and Store metadata", async () => {
+  const root = fileURLToPath(new URL("../", import.meta.url))
+  const origin = "https://launchpane.salnikov.no"
+  const read = path => readFile(resolve(root, path), "utf8")
+  const canonical = async page => (await read(`docs/${page}`)).match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+  assert.equal(await canonical("index.html"), `${origin}/`)
+  assert.equal(await canonical("privacy/index.html"), `${origin}/privacy/`)
+  assert.equal(await canonical("support/index.html"), `${origin}/support/`)
+
+  const homepage = await read("docs/index.html")
+  assert.ok(homepage.includes(`<meta property="og:url" content="${origin}/">`))
+  for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+    assert.ok(homepage.includes(`<meta ${tag} content="${origin}/assets/og-image.png">`), `${tag} must use the canonical origin`)
+  }
+  assert.deepEqual([...(await read("docs/sitemap.xml")).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]),
+    [`${origin}/`, `${origin}/privacy/`, `${origin}/support/`])
+  assert.match(await read("docs/robots.txt"), new RegExp(`^Sitemap: ${origin}/sitemap\\.xml$`, "m"))
+
+  const readme = await read("README.md")
+  for (const [label, path] of [["Website", "/"], ["Support", "/support/"], ["Privacy", "/privacy/"]]) {
+    assert.ok(readme.includes(`<a href="${origin}${path}">${label}</a>`), `README ${label} link must use the canonical origin`)
+  }
+  for (const [file, path] of [["marketing-url.txt", "/"], ["support-url.txt", "/support/"], ["privacy-policy-url.txt", "/privacy/"]]) {
+    assert.equal((await read(`appstore/metadata/en-US/${file}`)).trim(), `${origin}${path}`)
+  }
+})

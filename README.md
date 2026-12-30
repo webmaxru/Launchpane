@@ -22,9 +22,9 @@
 
 <p align="center">
   <a href="https://github.com/webmaxru/Launchpane/releases/latest"><strong>Download standalone (recommended)</strong></a> ·
-  <a href="https://salnikov.no/projects/launchpane/">Website</a> ·
-  <a href="https://salnikov.no/projects/launchpane/support/">Support</a> ·
-  <a href="https://salnikov.no/projects/launchpane/privacy/">Privacy</a>
+  <a href="https://launchpane.salnikov.no/">Website</a> ·
+  <a href="https://launchpane.salnikov.no/support/">Support</a> ·
+  <a href="https://launchpane.salnikov.no/privacy/">Privacy</a>
 </p>
 
 <p align="center">
@@ -146,14 +146,14 @@ unloaded helper again.
 
 **Does Launchpane collect data?**
 No. It works offline and has no analytics, tracking, accounts, or cloud
-service. Read the [privacy policy](https://salnikov.no/projects/launchpane/privacy/).
+service. Read the [privacy policy](https://launchpane.salnikov.no/privacy/).
 
 ## Support
 
 Questions, bug reports, and feature ideas are welcome.
 [Open an issue on GitHub](https://github.com/webmaxru/Launchpane/issues) and
 include your macOS version, Launchpane version, and edition (standalone or Mac
-App Store). The [support page](https://salnikov.no/projects/launchpane/support/)
+App Store). The [support page](https://launchpane.salnikov.no/support/)
 has more ways to get help.
 
 ## For developers

@@ -106,7 +106,7 @@ Conventions: TypeScript uses `type`, not `interface`. Project language
 
 ## Product website
 
-Source pages and assets for the [Launchpane website](https://salnikov.no/projects/launchpane/)
+Source pages and assets for the [Launchpane website](https://launchpane.salnikov.no/)
 live in `docs/`.
 
 - `pnpm site:test` checks the dependency-free website builder.
